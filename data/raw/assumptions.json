@@ -1,0 +1,19 @@
+{
+  "starting_cash_balance": 3200000.0,
+  "minimum_liquidity_threshold": 1500000,
+  "forecast_horizon_months": 24,
+  "base_growth_monthly": 0.004,
+  "revenue_volatility": 0.06,
+  "opex_volatility": 0.05,
+  "cogs_ratio_mean": 0.42,
+  "cogs_ratio_sd": 0.015,
+  "capex_mean": 120000,
+  "capex_cv": 0.25,
+  "interest_mean": 55000,
+  "tax_rate": 0.18,
+  "dso_mean_days": 38,
+  "dso_sd_days": 6,
+  "delayed_receivables_factor": 0.85,
+  "monte_carlo_iterations": 5000,
+  "random_seed": 7
+}

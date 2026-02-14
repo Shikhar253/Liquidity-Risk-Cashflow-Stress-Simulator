@@ -1,0 +1,6 @@
+scenario,revenue_shock_pct,opex_shock_pct,dso_increase_days,one_time_cash_outflow
+Base,0.0,0.0,0,0
+Revenue_-15%,-0.15,0.0,0,0
+Expense_+10%,0.0,0.1,0,0
+Delayed_Receivables,0.0,0.0,15,0
+Combo_Stress,-0.12,0.08,20,250000
