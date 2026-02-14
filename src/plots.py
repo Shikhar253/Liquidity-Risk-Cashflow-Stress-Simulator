@@ -20,19 +20,29 @@ def plot_deterministic_cash(forecast_df: pd.DataFrame, outpath: Optional[str]=No
         fig.savefig(outpath, dpi=160)
     plt.close(fig)
 
+
 def plot_breach_probability_curve(breach_month_probability: pd.Series, outpath: Optional[str]=None, title: str="Cumulative Probability of Liquidity Breach (by Month)") -> None:
     fig, ax = plt.subplots(figsize=(10,4))
-    ax.plot(breach_month_probability.index, breach_month_probability.values)
+    y = breach_month_probability.values
+
+    ax.plot(breach_month_probability.index, y, marker="o", linewidth=2)
     ax.set_title(title)
     ax.set_xlabel("Month")
     ax.set_ylabel("Probability")
-    ax.set_ylim(0, 1)
+    ax.grid(True, alpha=0.3)
+
+    ymax = float(np.max(y)) if len(y) else 0.0
+    if ymax <= 0.05:
+        ax.set_ylim(0, max(0.01, ymax * 1.2))
+    else:
+        ax.set_ylim(0, 1)
+
     fig.autofmt_xdate()
     fig.tight_layout()
     if outpath:
-        os.makedirs(os.path.dirname(outpath), exist_ok=True)
         fig.savefig(outpath, dpi=160)
     plt.close(fig)
+
 
 def plot_cash_distribution_at_horizon(cash_paths: np.ndarray, outpath: Optional[str]=None, month_index: int=-1) -> None:
     vals = cash_paths[:, month_index]

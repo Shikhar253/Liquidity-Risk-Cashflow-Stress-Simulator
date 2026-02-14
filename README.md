@@ -129,7 +129,7 @@ Side-by-side deterministic forecasts across all stress cases.
     reports/figures/all_scenarios_summary.png
 
 
-![All Scenario Summary](assets/all_scenarios_summary.png)
+![All Scenario Summary](reports/figures/all_scenarios_summary.png)
 
 ---
 
